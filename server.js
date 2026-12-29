@@ -1,10 +1,9 @@
 
 const express = require("express");
-const path = require("path");
 const Database = require("better-sqlite3");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Database connection
 const db = new Database("socialmedia.db");
@@ -139,5 +138,5 @@ app.delete("/api/posts/:id", (req, res) => {
 
 // Start Server
 app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
